@@ -1,0 +1,436 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Curriculum v1.5 Roadmap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column (max 1080px) of numbered plan sections; diagrams sit in their own horizontally scrollable frames. */
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --ink:#1d2430; --muted:#5b6472; --line:#d9ddd8;
+  --accent:#1f5c8f; --accent-soft:#e3edf6;
+  --keep:#2f7d4f; --keep-bg:#e3f2e8;
+  --trim:#a3620a; --trim-bg:#fbefd9;
+  --replace:#7a3fa0; --replace-bg:#f1e7f8;
+  --move:#4f5d6e; --move-bg:#e8ecf1;
+  --reframe:#1f5c8f; --reframe-bg:#e3edf6;
+  --add:#0d7a78; --add-bg:#dcf2f1;
+  --warn:#b4471f; --warn-bg:#fbe6dd;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#13171d; --surface:#1b2028; --ink:#e6e9ee; --muted:#9aa3b0; --line:#2e3540;
+  --accent:#7fb3e0; --accent-soft:#1c2c3d;
+  --keep:#7cc79a; --keep-bg:#183022; --trim:#e3a64a; --trim-bg:#33260f;
+  --replace:#c49be0; --replace-bg:#2b1d36; --move:#a9b4c2; --move-bg:#242b35;
+  --reframe:#7fb3e0; --reframe-bg:#1c2c3d; --add:#63c9c5; --add-bg:#13302f;
+  --warn:#ee8f6a; --warn-bg:#3a1f15; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#13171d; --surface:#1b2028; --ink:#e6e9ee; --muted:#9aa3b0; --line:#2e3540;
+  --accent:#7fb3e0; --accent-soft:#1c2c3d;
+  --keep:#7cc79a; --keep-bg:#183022; --trim:#e3a64a; --trim-bg:#33260f;
+  --replace:#c49be0; --replace-bg:#2b1d36; --move:#a9b4c2; --move-bg:#242b35;
+  --reframe:#7fb3e0; --reframe-bg:#1c2c3d; --add:#63c9c5; --add-bg:#13302f;
+  --warn:#ee8f6a; --warn-bg:#3a1f15; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:56px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700}
+h3{font-size:17px;font-weight:700}
+p{margin:0;max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--mono);font-size:.86em}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{display:grid;gap:18px;min-width:0}
+.sec-head{display:grid;gap:6px}
+.sec-head .eyebrow{color:var(--accent)}
+
+/* header */
+header{display:grid;gap:16px}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.path span.step{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:3px 8px;color:var(--ink)}
+.lede{font-size:18px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.stat{background:var(--surface);padding:14px 16px;display:grid;gap:2px;align-content:start}
+.stat b{font-family:var(--display);font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+@media (max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* tables */
+.scroll{overflow-x:auto;min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--mono);font-size:13px}
+
+/* claim verdicts */
+.verdict{font-family:var(--mono);font-size:12px;font-weight:500;padding:2px 7px;border-radius:3px;white-space:nowrap}
+.v-ok{background:var(--keep-bg);color:var(--keep)}
+.v-fix{background:var(--trim-bg);color:var(--trim)}
+.v-no{background:var(--warn-bg);color:var(--warn)}
+
+/* phase map */
+.diagram{overflow-x:auto;min-width:0;padding-bottom:4px}
+.phases{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:0;min-width:980px}
+.phase{position:relative;display:grid;grid-template-rows:auto auto 1fr auto;gap:10px;padding:16px 18px 16px 16px;background:var(--surface);border:1px solid var(--line);border-left-width:0}
+.phase:first-child{border-left-width:1px;border-radius:6px 0 0 6px}
+.phase:last-child{border-radius:0 6px 6px 0;background:var(--accent-soft)}
+.phase .tag{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.phase h3{font-size:16px}
+.phase ul{margin:0;padding-left:16px;font-size:13.5px;display:grid;gap:3px}
+.ai{font-family:var(--mono);font-size:12px;padding:6px 8px;border-radius:4px;background:var(--bg);border:1px dashed var(--line)}
+.ai b{font-weight:500;color:var(--ink)}
+.proj{font-size:13px;color:var(--muted)}
+.proj b{color:var(--ink);font-weight:600}
+.gate{position:absolute;right:-13px;top:50%;transform:translateY(-50%);z-index:2;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--surface);display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:500}
+.gaterow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gatecard{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:13.5px}
+.gatecard .gate{position:static;transform:none}
+@media (max-width:820px){.gaterow{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.gaterow{grid-template-columns:1fr}}
+.adv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;padding:12px 14px;border:1px dashed var(--move);border-radius:6px;background:var(--move-bg)}
+.adv b{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--move);font-weight:500}
+
+/* roadmap */
+.waves{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.wave{display:grid;gap:8px;align-content:start;padding:0 14px 0 0;position:relative}
+.wave .dot{width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);position:relative;z-index:1}
+.wave:first-child .dot{background:var(--accent)}
+.waves::before{content:"";position:absolute;left:7px;right:0;top:6px;height:2px;background:var(--line)}
+.wave .num{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.wave h3{font-size:16px}
+.wave ul{margin:0;padding-left:16px;font-size:13.5px;display:grid;gap:3px}
+.wave .startgate{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
+.wave .filing{display:inline-block;font-family:var(--mono);font-size:11px;padding:1px 6px;border-radius:3px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+@media (max-width:860px){
+  .waves{grid-template-columns:1fr;gap:22px;padding-left:26px}
+  .waves::before{left:6px;right:auto;top:6px;bottom:6px;width:2px;height:auto}
+  .wave .dot{position:absolute;left:-26px;top:2px}
+}
+
+/* chart */
+.chart-wrap{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:12px;min-width:0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.chart-wrap svg text{font-family:var(--mono);font-size:12px;fill:var(--muted)}
+.chart-wrap svg text.lbl{font-family:var(--body);font-size:13px;fill:var(--ink)}
+.chart-wrap svg text.val{fill:var(--ink)}
+.callout{border-left:3px solid var(--trim);padding:4px 0 4px 14px;font-size:14.5px}
+
+/* decision table */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:12.5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .n{opacity:.6;margin-left:4px}
+.pill{font-family:var(--mono);font-size:11.5px;font-weight:500;padding:2px 8px;border-radius:3px;white-space:nowrap;display:inline-block}
+.p-Keep{background:var(--keep-bg);color:var(--keep)}
+.p-Trim{background:var(--trim-bg);color:var(--trim)}
+.p-Replace{background:var(--replace-bg);color:var(--replace)}
+.p-Move{background:var(--move-bg);color:var(--move)}
+.p-Reframe{background:var(--reframe-bg);color:var(--reframe)}
+.p-Add{background:var(--add-bg);color:var(--add)}
+td .path-ref{display:block;margin-top:3px;font-family:var(--mono);font-size:11.5px;color:var(--muted);word-break:break-all}
+
+/* swot */
+.swot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.quad{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+.quad h3{font-size:15px;display:flex;gap:8px;align-items:center}
+.quad h3 small{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.quad ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:4px}
+.quad.s{border-top:3px solid var(--keep)}
+.quad.w{border-top:3px solid var(--warn)}
+@media (max-width:680px){.swot{grid-template-columns:1fr}}
+
+/* pros/cons cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:10px;align-content:start;min-width:0}
+.card header{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card h3{font-size:15.5px}
+.pc{display:grid;grid-template-columns:18px 1fr;gap:4px 8px;font-size:13.5px}
+.pc .k{font-family:var(--mono);font-weight:500}
+.pc .plus{color:var(--keep)} .pc .minus{color:var(--warn)} .pc .fix{color:var(--accent)}
+@media (max-width:400px){.cards{grid-template-columns:1fr}}
+
+.open ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14.5px}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:grid;gap:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Fidgetech curriculum · architecture plan · drafted Oct 27, 2026</div>
+  <h1>Curriculum v1.5 Roadmap</h1>
+  <div class="path" aria-label="Current core path">
+    <span class="step">Intro to Programming</span>→<span class="step">Intermediate JavaScript</span>→<span class="step">React</span>→<span class="step">Capstone</span>→<span class="step">Fidgetech Studio Internship</span>
+  </div>
+  <p class="lede">Most of v1.4 stays. Five places hold the excess volume: Intro 1.2, the Webpack toolchain, React NoSQL, the open-ended capstone, and the CS and C#/.NET reference tracks. The real gaps are pull requests in Phase 1, component testing, SQL, security review, an AI policy, and any written internship content.</p>
+  <div class="stats">
+    <div class="stat"><b>558k</b><span>words across 516 core lessons today</span></div>
+    <div class="stat"><b>13</b><span>Webpack 4 lessons in Intermediate JS</span></div>
+    <div class="stat"><b>0</b><span>lessons teach pull requests in Pre-work or Intro</span></div>
+    <div class="stat"><b>309</b><span>doc files still reference Epicodus</span></div>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted)">Based on the leadership draft <a href="https://claude.ai/artifact/LxkY3CLastaMYXia4m2Xr3" target="_blank" rel="noopener">Preparing Graduates for the Agentic Era</a> and an audit of all 863 lesson files in <span class="mono">docs/</span>. The repo copy is <span class="mono">planning.md</span> on branch <span class="mono">planning/agentic-core-roadmap</span>.</p>
+</header>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">1 · Target architecture</span><h2>Four AI phases on the existing course order</h2>
+  <p>Each phase ends with a gate, which is an objective added to an independent-project review we already run. AI use grows only after a student passes the gate.</p></div>
+  <div class="diagram" role="region" aria-label="Phase map" tabindex="0">
+    <div class="phases">
+      <div class="phase">
+        <span class="tag">Phase 1 · Hand tools</span>
+        <h3>Pre-work + Intro 1.1</h3>
+        <ul><li>Git, HTML, CSS (flexbox/grid)</li><li><b>New:</b> PRs + Decision Record</li><li>a11y checklist</li></ul>
+        <div class="ai"><b>AI:</b> off</div>
+        <div class="proj"><b>Company A:</b> donation page per school</div>
+        <span class="gate" aria-label="Gate 1">G1</span>
+      </div>
+      <div class="phase">
+        <span class="tag">Phase 2 · Hand tools, sharpened</span>
+        <h3>Intro 1.2–1.3 + Intermediate JS</h3>
+        <ul><li>JS, debugging, real TDD</li><li>Vite replaces Webpack</li><li>fetch-first async</li></ul>
+        <div class="ai"><b>AI:</b> off → read-only tutor in Async</div>
+        <div class="proj"><b>Company A:</b> donation form + running total</div>
+        <span class="gate" aria-label="Gate 2">G2</span>
+      </div>
+      <div class="phase">
+        <span class="tag">Phase 3 · Power tools, supervised</span>
+        <h3>React</h3>
+        <ul><li>FP primer, TypeScript</li><li><b>New:</b> Vitest + RTL unit</li><li>Trimmed NoSQL / APIs</li></ul>
+        <div class="ai"><b>AI:</b> agent as pair, student plan first</div>
+        <div class="proj"><b>Company A:</b> school admin dashboard</div>
+        <span class="gate" aria-label="Gate 3">G3</span>
+      </div>
+      <div class="phase">
+        <span class="tag">Phase 4 · Power tools, directed</span>
+        <h3>New unit + Capstone</h3>
+        <ul><li>Specs, ERD, SQL</li><li>Security review, deploy/CI</li><li>Time-boxed client capstone</li></ul>
+        <div class="ai"><b>AI:</b> agent implements, student specifies and verifies</div>
+        <div class="proj"><b>A acquires B:</b> inherited codebase, multi-tenant leak</div>
+        <span class="gate" aria-label="Gate 4">G4</span>
+      </div>
+      <div class="phase">
+        <span class="tag">After the core</span>
+        <h3>Fidgetech Studio Internship</h3>
+        <ul><li>Real client work</li><li><b>New:</b> internship page in docs</li></ul>
+        <div class="ai"><b>AI:</b> client data rules apply</div>
+        <div class="proj">Nothing documented today</div>
+      </div>
+    </div>
+  </div>
+  <div class="gaterow">
+    <div class="gatecard"><span class="gate">G1</span><span>1.1 IP submitted as a PR with a Decision Record; automated a11y check passes</span></div>
+    <div class="gatecard"><span class="gate">G2</span><span>2.2 IP red-green commits; 2.3 IP explain-it-back on an API flow</span></div>
+    <div class="gatecard"><span class="gate">G3</span><span>Tests written as the contract; find a planted defect in an agent-written PR</span></div>
+    <div class="gatecard"><span class="gate">G4</span><span>Capstone defense: SPEC.md, security and scale review</span></div>
+  </div>
+  <div class="adv"><b>Advanced stage</b> C#/.NET (220 lessons) · ~35 CS and whiteboarding lessons · React further exploration · Bootstrap depth · Web-API theory · Webpack internals · pricing, contracts, support</div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">2 · Roadmap</span><h2>Five waves, each opened by a gate</h2>
+  <p>Wave 0 is cleanup that changes no learning outcomes. Everything after it waits on HECC and Vocational Rehabilitation.</p></div>
+  <div class="waves">
+    <div class="wave"><span class="dot"></span><span class="num">Wave 0</span><h3>Housekeeping</h3>
+      <ul><li>Epicodus source links (309 files)</li><li>Remove C#/.NET "one track" lines</li><li>Retire Live Share Audio</li><li>One Vite deploy lesson</li><li>Merge three team weeks</li><li>Set <span class="mono">lastVersion</span></li></ul>
+      <span class="startgate">Starts: now <span class="filing">filing unlikely, confirm</span></span></div>
+    <div class="wave"><span class="dot"></span><span class="num">Wave 1</span><h3>Approvals and data</h3>
+      <ul><li>HECC / VR filing questions</li><li>Time-per-lesson data for more graduates</li><li>Tag lessons Core or Advanced</li><li>Set AI tool budget</li></ul>
+      <span class="startgate">Gate: President + Director of Operations</span></div>
+    <div class="wave"><span class="dot"></span><span class="num">Wave 2</span><h3>Pilot</h3>
+      <ul><li>Phase-based AI policy</li><li>Async read-only tutor</li><li>Vitest + RTL unit after TS</li><li>Spec / ERD / SQL mini-unit</li><li>Capstone SPEC.md, time box, rubric</li><li>Phase 1 PR + Decision Record lessons</li></ul>
+      <span class="startgate">Gate: filing approved <span class="filing">filing yes</span></span></div>
+    <div class="wave"><span class="dot"></span><span class="num">Wave 3</span><h3>Core restructure (v1.5)</h3>
+      <ul><li>Webpack → Vite</li><li>Intro, IJS, React trims</li><li>Full Phase 4 unit</li><li>Gate objectives in IP rubrics</li><li>Company projects, Phases 3–4</li></ul>
+      <span class="startgate">Gate: pilot metrics reviewed <span class="filing">filing yes</span></span></div>
+    <div class="wave"><span class="dot"></span><span class="num">Wave 4</span><h3>Advanced stage</h3>
+      <ul><li>Advanced sidebar and course row</li><li>Company projects, Phases 1–2</li><li>Staged-issue variants</li><li>Placement data review</li></ul>
+      <span class="startgate">Gate: v1.5 running + two-stage funding</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">3 · Audit vs. draft</span><h2>What the repo confirms, and what it corrects</h2></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Draft claim</th><th>Verdict</th><th>What the docs show</th></tr></thead>
+    <tbody>
+      <tr><td>Webpack is "about 20 lessons" and should shrink</td><td><span class="verdict v-fix">Adjust</span></td><td>13 lessons are mainly Webpack (15.9k words), about 22 counting all tooling. Pinned to Webpack 4 and Jest 24. Shrinking is right.</td></tr>
+      <tr><td>TDD with Jest is the base for "tests as the contract"</td><td><span class="verdict v-fix">Adjust</span></td><td>True in Intermediate JS. Intro TDD is pseudocode, and React has no component tests. The only React test is one reducer test.</td></tr>
+      <tr><td>Is PR work taught early enough in Phase 1?</td><td><span class="verdict v-no">No</span></td><td>Not taught at all. Pre-work and Intro have 0 files mentioning pull requests. PRs first appear in Async (<span class="mono">2-3-3-03</span>).</td></tr>
+      <tr><td>TypeScript can be reframed as data contracts</td><td><span class="verdict v-ok">Confirmed</span></td><td>The Book Tracker domain already "carries forward" through the module.</td></tr>
+      <tr><td>Shorten Firebase to make room for SQL</td><td><span class="verdict v-ok">Confirmed</span></td><td>About 18 Firebase/NoSQL lessons. React 4 is the largest React module (43.6k words).</td></tr>
+      <tr><td>Move most CS, keep Big-O and core structures</td><td><span class="verdict v-ok">Confirmed</span></td><td>About 14 of 49 lessons are core.</td></tr>
+      <tr><td>SQL left the core with C#/.NET</td><td><span class="verdict v-ok">Confirmed</span></td><td>4–6 C#-neutral relational lessons can be extracted from <span class="mono">c-and-net/3_database-basics</span>.</td></tr>
+      <tr><td>Housekeeping: C#/.NET named as track; Epicodus links</td><td><span class="verdict v-ok">Confirmed</span></td><td>Wider than reported: 309 files. The welcome page still says "one track at Fidgetech: C#/.NET".</td></tr>
+      <tr><td>Path ends in the Fidgetech Studio internship</td><td><span class="verdict v-fix">Gap</span></td><td>No page exists. The internship overview describes Epicodus campuses and "Epicenter".</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">4 · Volume</span><h2>Word cuts reach about 16%. The capstone time box has to do the rest.</h2>
+  <p>Word counts track reading load, not project time. The capstone is 6% of the words but took 49% of Student A's in-class hours.</p></div>
+  <div class="chart-wrap">
+    <div class="legend"><span><i style="background:var(--move)"></i>Words today (thousands)</span><span><i style="background:var(--accent)"></i>Estimated after v1.5</span></div>
+    <svg id="volChart" viewBox="0 0 760 330" role="img" aria-label="Words per course today versus estimated after v1.5"></svg>
+    <p class="callout">Total: about 558k → 470k words, which includes the new Phase 4 unit and about 11k saved by merging team weeks. These are estimates. Instructors set the final hour budgets from time-per-lesson data.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">5 · Module decisions</span><h2>What stays and what goes</h2>
+  <p>Filter by decision. Word counts are for the module as it is today.</p></div>
+  <div class="filters" id="filters" role="group" aria-label="Filter by decision"></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Course</th><th>Module or lessons</th><th>Decision</th><th>Today</th><th>Why</th></tr></thead>
+    <tbody id="decisions"></tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">6 · Strengths and weaknesses</span><h2>Today's curriculum and the proposal</h2></div>
+  <div class="swot">
+    <div class="quad s"><h3>Strengths <small>v1.4 today</small></h3><ul>
+      <li>Deep debugging sequence (DevTools, linters, breakpoints)</li><li>TDD in every JavaScript course</li><li>IP code reviews already exist to carry the gates</li><li>React is already on Vite, TypeScript, function components</li><li>94–98% attendance; volume is the issue, not engagement</li></ul></div>
+    <div class="quad w"><h3>Weaknesses <small>v1.4 today</small></h3><ul>
+      <li>About 558k words with no time box</li><li>2020-era Webpack 4 / Jest 24 toolchain</li><li>No PRs in Phase 1; no component tests</li><li>No SQL, security review, or AI policy</li><li>Open-ended capstone; internship undocumented</li><li>309 files with Epicodus remnants</li></ul></div>
+    <div class="quad s"><h3>Strengths <small>draft proposal</small></h3><ul>
+      <li>Gates reuse existing reviews, so no new schedule</li><li>Verification first: hand tools, then power tools</li><li>Cuts move material to an advanced stage instead of deleting it</li><li>Predictable structure that suits autistic learners</li></ul></div>
+    <div class="quad w"><h3>Risks <small>draft proposal</small></h3><ul>
+      <li>Compression may cost depth</li><li>AI speedup in Phases 3–4 is unproven</li><li>Two-stage funding uncertain with HECC / VR</li><li>Instructor time unestimated (~48 h each per year for defenses, before reworks)</li><li>Company projects are all new authoring</li><li>Agent tools change quickly</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">7 · Pros and cons</span><h2>Every change, with its tradeoff</h2></div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="open">
+  <div class="sec-head"><span class="eyebrow">8 · Open decisions</span><h2>What leadership still has to settle</h2></div>
+  <ol>
+    <li>Per-student budget for AI coding tools.</li>
+    <li>Which relational database the SQL unit uses.</li>
+    <li>HECC / VR filing requirements and timeline, including whether Wave 0 needs filing.</li>
+    <li>Who tags lessons Core or Advanced, and how much instructor time it takes.</li>
+    <li>Fidgetech Studio input for the internship page.</li>
+    <li>Delivery model: self-paced or cohort.</li>
+  </ol>
+</section>
+
+<footer>
+  <span>Sources: leadership draft (rev 33); <span class="mono">wc -w</span> and grep over <span class="mono">docs/</span> on branch <span class="mono">main</span> at 78d0da0; draft's anonymized tracker figures for Students A–C.</span>
+  <span>Word estimates after v1.5 are planning estimates, not measurements.</span>
+</footer>
+</div>
+
+<script>
+(function(){
+  // Volume chart: grouped horizontal bars, one shared linear scale.
+  var rows=[["Pre-work",26.9,23],["Intro to Programming",198.1,158],["Intermediate JS",143.2,121],["React",158.9,128],["New Phase 4 unit",0,25],["Capstone",30.9,26]];
+  var svg=document.getElementById("volChart"),NS="http://www.w3.org/2000/svg";
+  var L=170,R=60,W=760,top=10,rowH=50,bar=16,max=200,plotW=W-L-R;
+  function el(t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
+  function x(v){return L+v/max*plotW}
+  var axisY=top+rows.length*rowH;
+  [0,50,100,150,200].forEach(function(t){
+    el("line",{x1:x(t),x2:x(t),y1:top,y2:axisY,stroke:"var(--line)","stroke-width":1});
+    el("text",{x:x(t),y:axisY+18,"text-anchor":"middle"},t+"k");
+  });
+  rows.forEach(function(r,i){
+    var y=top+i*rowH+8;
+    el("text",{x:L-12,y:y+bar+4,"text-anchor":"end","class":"lbl"},r[0]);
+    if(r[1]>0){el("rect",{x:L,y:y,width:x(r[1])-L,height:bar,fill:"var(--move)",rx:2});
+      el("text",{x:x(r[1])+6,y:y+12,"class":"val"},r[1].toFixed(1).replace(/\.0$/,""));}
+    else{el("text",{x:L+6,y:y+12},"new");}
+    el("rect",{x:L,y:y+bar+2,width:x(r[2])-L,height:bar,fill:"var(--accent)",rx:2});
+    el("text",{x:x(r[2])+6,y:y+bar+14,"class":"val"},"~"+r[2]);
+  });
+
+  // Module decisions
+  var D=[
+    ["Pre-work","Learn how to learn, growth mindset, pair programming, asking for help","Keep","9.0k","The foundation the draft protects.","0_pre-work/0_getting-started-at-fidgetech/"],
+    ["Pre-work","Discord, Live Share, Git PAT setup","Trim","~6k","Cut to about a third; replace PAT with gh auth; Live Share Audio is retired.","0_pre-work/2_getting-started-with-working-remotely/"],
+    ["Pre-work","Academic Honesty","Reframe","—","Allows online code resources but never mentions AI. Becomes the phase-based AI policy.","1-0-0-10-academic-honesty.md"],
+    ["Pre-work","Welcome page track lines","Reframe","—","Says C#/.NET is the one track, which contradicts courses.md.","1-0-0-01-learn-how-to-program.md"],
+    ["Intro 1.1","HTML/CSS core, Git basics, branching and merging","Keep","~38k","AI-off mental models; the base for PR-per-task.","1-1-2-07-git-branching.md"],
+    ["Intro 1.1","Pull requests + Decision Record template","Add","new","No Phase 1 lesson teaches PRs. Gate 1 needs them by week 2.","1_git-html-and-css/"],
+    ["Intro 1.1","Bootstrap (7 lessons), floats","Trim","~6.3k","Cut to 1–2 lessons; teach flexbox/grid instead of floats.","1-1-4-*"],
+    ["All IPs","Accessibility checklist in every rubric","Add","new","No IP has an a11y objective today.","*-independent-project.md"],
+    ["Intro 1.2","JS fundamentals + full debugging sequence","Keep","~60k","Debugging is the core skill for checking AI output.","1-2-4-07-debugging-…-breakpoints.md"],
+    ["Intro 1.2","Web-API theory, global object, interfaces; 4 event lessons","Trim","~29k","About 30% of the largest module; merge events, move theory to advanced.","2_javascript-and-web-browsers/"],
+    ["Intro 1.3","Arrays, loops, separation of concerns, Text Analyzer","Keep","~40k","Maps onto Decision Records and review.","3_arrays-looping/"],
+    ["Intro 1.3","Pseudocode TDD","Replace","—","Use a real runner (Vitest) so tests can act as a contract.","1-3-2-02-overview-of-tdd-…"],
+    ["Intro 1.3","Prototypes, static methods, regex, LinkedIn","Move","~12k","Advanced stage; LinkedIn goes to the career track.","3_arrays-looping/"],
+    ["Intermediate JS","OO prototypes","Trim","41.9k module","Lead with ES6 classes; reduce prototype depth.","1_object-oriented-javascript/"],
+    ["Intermediate JS","Webpack 4 toolchain (13 lessons)","Replace","15.9k","Vite or native ES modules in about 3 lessons; React already uses Vite.","2-2-0-08 … 2-2-0-20, 2-2-1-01, 2-2-3-02"],
+    ["Intermediate JS","Jest red-green-refactor, ES6 classes and modules","Keep","~30k","Red-green commits already are tests as the contract.","2_test-driven-development-…/"],
+    ["Intermediate JS","Async & APIs","Reframe","36.7k","Home of the read-only AI tutor; fetch-first; Vite env for keys.","2-3-0-08-protecting-api-keys.md"],
+    ["React","Functional Programming","Trim","22.8k","Compress to a short pre-React primer.","1_functional-programming-with-javascript/"],
+    ["React","TypeScript (all 29 lessons)","Keep","23.8k","Already shaped like data contracts.","2_typescript/"],
+    ["React","AI-assisted TDD + review unit (Vitest + RTL)","Add","new","React has no component tests today.","after 2_typescript/"],
+    ["React","React Fundamentals","Keep","29.5k","Vite, components, state, CRUD; planning lessons support plan-first agent work.","3-3-0-04-using-vite.md"],
+    ["React","NoSQL: CAP/BASE, data structuring, queries; whiteboard + career lessons","Trim","~20k of 43.6k","Make room for SQL; keep hooks, router, auth concepts.","4_react-with-nosql/"],
+    ["React","Further exploration (Native, SEO, data viz, animation)","Move","6 lessons","Advanced stage.","5_react-with-apis/"],
+    ["Team weeks","Three near-duplicate team weeks","Reframe","~30k","Merge into one shared, Vite-correct module running PR-per-task.","4_team-week/, 6_team-week/, capstone/4_team-week/"],
+    ["Team weeks","Webpack gh-pages hosting (×2)","Replace","—","One Vite deploy lesson; the current build script is wrong for Vite.","3-6-0-07-hosting-a-webpack-project-…"],
+    ["Phase 4","Specs, ERD + TS contracts, SQL, security review, deploy/CI","Add","~25k new","Core of product ownership; seed from C#-neutral SQL lessons.","c-and-net/3_database-basics/3-3-1-02, 3-3-1-03, 3-3-3-02"],
+    ["Capstone","Planning, proposal, timeline","Reframe","30.9k","Time-boxed client product; grow the proposal into SPEC.md; add a rubric.","capstones---sign-ups-and-proposal.md"],
+    ["Capstone","Company projects × 4 phases","Add","new","Inherited codebases and transfer; 2–3 variants each.","—"],
+    ["Computer Science","Big-O, memory, core structures (~14 lessons)","Keep","~20k","Matches the draft.","computer-science/1_data-structures-and-algorithms/"],
+    ["Computer Science","BSTs, graphs, sorts, bits, whiteboarding (~35)","Move","~52k","Interview-prep depth goes to the advanced stage.","computer-science/"],
+    ["C#/.NET","5.0–5.7 (220 lessons)","Move","214k","Already Reference; remove the core links into it.","c-and-net/"],
+    ["Internship","Internship overview","Reframe","—","Describes Epicodus; rewrite for Fidgetech Studio and add to courses.md.","marketing-yourself/1_internship-process/internship-overview.md"],
+    ["Marketing","Portfolio, resume, interviews","Keep","~50k","Remove duplicate pre-October variants; add AI-use disclosure.","marketing-yourself/2_applying-for-internships-and-jobs/"]
+  ];
+  var order=["All","Keep","Trim","Replace","Move","Reframe","Add"];
+  var tbody=document.getElementById("decisions"),filt=document.getElementById("filters"),current="All";
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function render(){
+    tbody.innerHTML=D.filter(function(r){return current==="All"||r[2]===current}).map(function(r){
+      return "<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+(r[5]&&r[5]!=="—"?'<span class="path-ref">'+esc(r[5])+"</span>":"")+'</td><td><span class="pill p-'+r[2]+'">'+r[2]+'</span></td><td class="num">'+esc(r[3])+"</td><td>"+esc(r[4])+"</td></tr>";
+    }).join("");
+    Array.prototype.forEach.call(filt.children,function(b){b.setAttribute("aria-pressed",b.dataset.k===current?"true":"false")});
+    try{localStorage.setItem("v15-filter",current)}catch(e){}
+  }
+  order.forEach(function(k){
+    var n=k==="All"?D.length:D.filter(function(r){return r[2]===k}).length;
+    var b=document.createElement("button");b.type="button";b.className="chip";b.dataset.k=k;b.id="f-"+k;
+    b.innerHTML=k+'<span class="n">'+n+"</span>";
+    b.addEventListener("click",function(){current=k;render()});filt.appendChild(b);
+  });
+  try{var s=localStorage.getItem("v15-filter");if(s&&order.indexOf(s)>-1)current=s}catch(e){}
+  render();
+
+  // Pros/cons cards
+  var C=[
+    ["Webpack → Vite","Replace","Saves about 12 lessons; same tool as React; current versions","13 Async files and 2 FP lessons must change together; rubrics need rewriting","Ship as one wave; keep Webpack in advanced as how bundlers work"],
+    ["Trim Intro 1.2 by ~30%","Trim","Biggest saving in the AI-off phase","Weaker mental models if the wrong lessons go","Keep every debugging lesson; run before-and-after debugging exercises"],
+    ["PRs + Decision Records in Phase 1","Add","Unlocks the PR-per-task and gate cycle; written-first lowers verbal load","Extra load in the first weeks","Same short template every phase; replacing the PAT lesson frees room"],
+    ["AI policy in Academic Honesty","Reframe","Closes a real loophole; costs no hours","Needs accommodation rules","Exceptions go through an instructor"],
+    ["Read-only AI tutor in Async","Reframe","Low risk; practices AI literacy early","Students may over-rely on it","Tutor explains, never writes; explain-it-back gate"],
+    ["Vitest + RTL unit after TypeScript","Add","Fills the real testing gap; makes tests-as-contract concrete","New content and tooling setup","Reuse the Book Tracker domain"],
+    ["Shrink Firebase, add SQL","Trim","Relational skills employers expect; feeds Phase 4","Two data models to teach; database choice is open","Extract C#-neutral SQL lessons; pick the database first"],
+    ["Phase 4 spec / security / deploy unit","Add","The heart of product ownership; builds on the proposal template","About 25k words of new content and authoring time","Build it in the pilot as draft item 4"],
+    ["Time-boxed capstone + rubric","Reframe","Removes the largest open-ended time sink","Some students won't finish inside the box","Scope freeze, midpoint check, rejoin-next-cohort rule"],
+    ["CS and C#/.NET → advanced","Move","Large saving; C#/.NET is already Reference","Interview-prep depth leaves the core","Keep the 14 core CS lessons; advanced stays open"],
+    ["Company projects every phase","Add","Practices inherited code and transfer","Heaviest authoring load; needs variants","Start with Phase 4 (A acquires B), add earlier phases later"],
+    ["Merge the three team weeks","Reframe","Removes duplication; fixes the Vite deploy bug","Sidebar and link churn","Keep old slugs working with redirects"],
+    ["Document the internship","Reframe","Completes the path; removes Epicodus text","Needs Fidgetech Studio input","Instructors draft from current practice"]
+  ];
+  document.getElementById("cards").innerHTML=C.map(function(c){
+    return '<article class="card"><header><h3>'+esc(c[0])+'</h3><span class="pill p-'+c[1]+'">'+c[1]+'</span></header><div class="pc"><span class="k plus" aria-label="Pro">+</span><span>'+esc(c[2])+'</span><span class="k minus" aria-label="Con">−</span><span>'+esc(c[3])+'</span><span class="k fix" aria-label="Mitigation">→</span><span>'+esc(c[4])+"</span></div></article>";
+  }).join("");
+})();
+</script>
+
+</body></html>

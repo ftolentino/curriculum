@@ -1,10 +1,58 @@
 # Curriculum v1.5 Architecture Plan: Agentic-Era Core
 
-*Planning document, not published by Docusaurus. Drafted 2026-10-27. Source proposal: [Fidgetech Curriculum: Preparing Graduates for the Agentic Era (Leadership Draft)](https://claude.ai/artifact/LxkY3CLastaMYXia4m2Xr3).*
+*Planning document, not published by Docusaurus. Drafted 2026-10-27, updated 2026-12-21. Source proposal: [Fidgetech Curriculum: Preparing Graduates for the Agentic Era (Leadership Draft)](https://claude.ai/artifact/LxkY3CLastaMYXia4m2Xr3).*
 
-**Bottom line:** most of v1.4 stays. The volume problem is in about five places: Intro 1.2, the Webpack toolchain, React NoSQL, the open-ended capstone, and the CS and C#/.NET reference material. Each of those has a clear trim or move. The real gaps are pull requests in Phase 1, component testing, SQL, security review, an AI policy, and any written internship content. These gaps are where new authoring goes.
+**Bottom line:** most of v1.4 stays. The volume problem is in about five places: Intro 1.2, the Webpack toolchain, React NoSQL, the open-ended capstone, and the CS and C#/.NET reference material. Each of those has a clear trim or move. The real gaps are pull requests in Phase 1, reviewing someone else's diff, design patterns, domain modeling, component testing, SQL, security review, an AI policy, and any written internship content. These gaps are where new authoring goes.
 
 Core path today (v1.4): **Intro to Programming → Intermediate JavaScript → React → Capstone → Fidgetech Studio Internship**
+
+---
+
+## Principles and skill map (added 2026-12-21)
+
+When an agent writes the first draft, the scarce junior skill is judging that draft: is it correct, is it maintainable, and does it fit the system around it.
+
+1. **Verify.** Juniors must be able to check agent code: read a diff, run it, test it against a contract, and spot what it missed.
+2. **Design judgment.** Verification rests on system design, design patterns, maintainable codebase structure and domain models. These outlive every framework.
+3. **Clear path.** We are a project-based school. Each project adds a little more complexity until a student can contribute safely, under review, on real work. Deeper product ownership keeps growing through the Studio internship, the advanced stage and early jobs.
+
+**Repo check** (`docs/`, non-C# lessons): design patterns are mentioned in passing in 4 lessons and taught in none. No core lesson teaches domain modeling or ERDs. The pull request lesson (`2-3-3-03`) is written for the submitter, so nothing teaches reviewing someone else's diff. Separation of concerns is the one fundamental already taught well (`1-3-2-08`).
+
+### From syntax to fundamentals
+
+| From (v1.4 habit) | To (v1.5 fundamental) | How students practice it |
+|---|---|---|
+| Recall syntax from memory | Read syntax fluently; look up the rest | Read-first exercises: explain what a diff does before writing anything. Students still hand-write small pieces each phase. |
+| Type every line yourself | Direct, then verify | From Phase 3 the student writes the plan and tests; the agent writes code; the student checks it against both. |
+| Learn this year's tool | Learn the concept the tool implements | Same concept in two tools: bundling (Webpack, then Vite), persistence (Firebase, then SQL). |
+| "It works" | "It is maintainable" | Refactor-with-tests exercises. Naming, one responsibility per file, clear folders. |
+| Start with the feature | Start with the domain model | Glossary and diagram per Company project; an ERD by Phase 4. |
+| Know pattern names | Know the tradeoff | Decision Records answer "why this pattern here, and when would it be overkill?" Graded on reasoning, not the name. |
+| Finish the assignment | Review and defend | Review a peer's PR in Phase 2, then an agent-written PR with a planted defect in Phase 3. Live defense each phase. |
+
+### The same six skills deepen every phase
+
+| Skill | Phase 1 | Phase 2 | Phase 3 | Phase 4 |
+|---|---|---|---|---|
+| Verify code | Read code and diffs by hand; AI off | Debug with DevTools; tests as the contract; explain-it-back | Review an agent-written PR; find the planted defect | Check work against SPEC.md; security and scale review |
+| System design | How a browser loads a page | Data flow of one API call | Component tree; where state lives | Services, data, auth, deploy; tradeoffs written down |
+| Design patterns | Reuse and naming (DRY) | Separation of concerns, modules, service pattern | Composition, custom hooks, reducers | Choose and justify a pattern; spot one in inherited code |
+| Codebase structure | Folders, file names, layout | One responsibility per file; tests beside code | Feature folders; TypeScript types as contracts | Tour an inherited codebase; write a conventions note |
+| Domain models | Name the nouns | Classes model entities | TypeScript types mirror the domain | ERD, SQL, tenant boundaries, business rules |
+| Defend a decision | Decision Record on first PR | Explain-it-back review | Pros and cons of agent suggestions | Capstone defense |
+
+### Draft core list: patterns and domain-modeling techniques
+
+Deliberately short. Taught through a project and a refactor with tests; assessed as a tradeoff in a Decision Record. Draft for instructor and curriculum board review.
+
+| Phase | Design patterns | Domain-modeling techniques |
+|---|---|---|
+| 1 | Reuse and naming (DRY); consistent class and file names | Glossary of the business's nouns (school, donor, donation) |
+| 2 | Separation of concerns (logic vs UI); ES modules; service (API calls in one place); observer (DOM events and promises) | Entities as classes with unique IDs; business rules as small tested functions |
+| 3 | Composition over inheritance; lifting state up; custom hook; reducer; context provider | TypeScript types that mirror the domain; entity lifecycle (donation: pending, paid, refunded); validate at the form boundary |
+| 4 | Layered structure (UI, service, data); repository for data access; validate at the API boundary; tenant-scoped queries and auth guards | ERD; one-to-many and many-to-many; keys and constraints; invariants; normalization basics; tenant boundary |
+
+Already seeded in v1.4: separation of concerns (`1-3-2-08`), service (`2-3-1-06`), classes and unique IDs (`2-1-0-09`), reducers (`3-5-0-04`). Students should recognize, but not implement, the wider catalog (the Gang of Four set, dependency injection frameworks, microservices).
 
 ---
 
@@ -46,6 +94,7 @@ Core total today: **about 558k words** across 516 lessons.
 | Open question: is PR work taught early enough in Phase 1? | ❌ It is not taught in Phase 1 at all. PRs first appear in `2-3-3-03` and the team weeks. |
 | Housekeeping: C#/.NET named as track; Epicodus links | ✅ Confirmed, and wider than reported (309 files). |
 | Path ends in the Fidgetech Studio internship | ⚠️ No curriculum page exists for it. |
+| Students already practice the skills needed to verify agent code and judge design (added Dec 21) | ❌ Design patterns are mentioned in 4 core lessons and taught in none. No core lesson covers domain modeling or ERDs. The PR lesson (`2-3-3-03`) is written for the submitter, so no lesson teaches reviewing someone else's diff. Separation of concerns is taught (`1-3-2-08`). |
 
 ---
 
@@ -70,6 +119,24 @@ The four AI phases follow course order, so no new schedule is needed. Each gate 
 - Prototypes and regex
 - Webpack, kept as "how bundlers work"
 - Business skills: scoping, pricing, contracts, support
+
+### Project ladder and exit profile (added 2026-12-21)
+
+Each rung adds one new kind of difficulty: how much code is already there, how much of the brief is missing, who reviews, and what the agent may do.
+
+| Rung | Project | Codebase | Brief | Agent | Proof of readiness |
+|---|---|---|---|---|---|
+| 1 · Phase 1 | Company A: donation page per school | Small, yours | Fully specified | Off | PR with Decision Record; a11y check passes |
+| 2 · Phase 2 | Company A: donation form and running total | Small, yours, with tests | Specified; student finds edge cases | Off, then read-only tutor | Red-green commits; explain-it-back; review a peer's PR |
+| 3 · Phase 3 | Company A: school admin dashboard | Growing, built on rungs 1 and 2 | Gaps the student must resolve | Pair; student writes the plan first | Tests as the contract; find a planted defect in an agent PR |
+| 4 · Phase 4 | Company A acquires B: inherited codebase with a staged problem (multi-tenant leak) | Someone else's | Vague; student asks questions | Implements; student specifies and verifies | Set up, understand, fix, and defend the approach live |
+| 5 · Capstone | Time-boxed client-style product | New, yours | Student writes SPEC.md | Implements; student verifies | Defense with security and scale review; deployed |
+| 6 · Internship | Fidgetech Studio client work, led by the two technical instructors | A client's | Real and changing | Client data rules apply | PRs merged under review on real work |
+| 7 · Advanced (optional) | Scoping, pricing, contracts, support, deeper CS and C#/.NET | Varies | Student runs discovery | Student's call | Not defined yet |
+
+- **Core graduate can:** take a scoped ticket in an existing codebase; plan it, direct an agent, and verify the result with tests, the diff, edge cases and security basics; open a clear PR and defend the choices; ask good questions when the brief is vague.
+- **After the Studio internship:** has merged PRs on a client's codebase, worked with client feedback and data rules, and has a portfolio of reviewed work.
+- **Where the path continues:** leading architecture on a new product, client discovery, scoping and pricing, and running a project end to end, built through the Studio internship, the optional advanced stage and early jobs.
 
 ---
 
@@ -127,6 +194,7 @@ The four AI phases follow course order, so no new schedule is needed. Each gate 
 | Capstone | Time-boxed client product; grow `capstone-proposal.md` into a SPEC.md | `capstone/2_capstone-planning/capstones---sign-ups-and-proposal.md`, `capstones---timeline-deadlines-and-homework.md` |
 | Internship overview | Rewrite for Fidgetech Studio | `marketing-yourself/1_internship-process/internship-overview.md` |
 | Welcome page | Remove the C#/.NET "one track" lines | `0_pre-work/0_getting-started-at-fidgetech/1-0-0-01-learn-how-to-program.md` |
+| Separation of concerns | Grow into a short design-patterns thread (modules, services, reducers) across about 4 lessons | `1-3-2-08`, `2-3-1-06`, `3-5-0-04` |
 
 ### Add
 | New content | Where | Seed material |
@@ -134,9 +202,11 @@ The four AI phases follow course order, so no new schedule is needed. Each gate 
 | Pull requests and Decision Record template | Intro 1.1, week 2, beside branching | `1-1-2-07`, team-week PR lessons |
 | Accessibility checklist in every IP rubric | All IPs | `1-2-4-02` a11y paragraph |
 | AI-assisted TDD and review unit (Vitest and React Testing Library) | After React 2 TypeScript | Book Tracker domain |
-| Phase 4 unit: specs and acceptance tests, ERD and TS data contracts, SQL, security review, deploy/CI/logging | Between React and Capstone | `c-and-net/3_database-basics/3-3-1-02`, `3-3-1-03`, `3-3-3-02`, `3-3-0-03`, `3-3-0-15`; `c-and-net/4_many-to-many-relationships/3-4-0-02` |
+| Phase 4 unit: domain model, system design, specs and acceptance tests, ERD and TS data contracts, SQL, security review, deploy/CI/logging | Between React and Capstone | `c-and-net/3_database-basics/3-3-1-02`, `3-3-1-03`, `3-3-3-02`, `3-3-0-03`, `3-3-0-15`; `c-and-net/4_many-to-many-relationships/3-4-0-02` |
 | Company-project briefs, 4 phases × 2–3 variants | End of each phase | Fidgetech Studio Giving Portal (fictional data only) |
 | Internship entry and Advanced row | `docs/courses.md` | — |
+| Read-the-diff practice: peer PRs, then agent-written PRs | All phases | `2-3-3-03` (PR lesson, submitter's side) |
+| Refactor-with-tests exercises on each Company project | Phases 2–4 | Existing Jest/Vitest lessons |
 
 ---
 
@@ -144,8 +214,8 @@ The four AI phases follow course order, so no new schedule is needed. Each gate 
 
 | | Strengths | Weaknesses |
 |---|---|---|
-| **Current v1.4** | Deep debugging sequence. TDD in every JS course. IP code reviews exist and can carry gates. React is already on Vite and TS. TypeScript fits data contracts. 94–98% attendance. | About 558k words with no time box. 2020-era toolchain in Intermediate JS. No PRs in Phase 1. No component tests. No SQL, security review, or AI policy. Open-ended capstone (49% of Student A's hours). Internship undocumented. 309 Epicodus remnants. |
-| **Draft proposal** | Gates reuse existing reviews, so no new schedule. Verification-first order (hand tools, then power tools). Cuts move material instead of deleting it. Predictable structure suits autistic learners. | Compression may cost depth. The AI speedup is unproven. Two-stage funding is uncertain (HECC/VR). Instructor time is unestimated (about 48 h per instructor per year for defenses, before reworks). Company projects are net-new authoring. Tool churn. |
+| **Current v1.4** | Deep debugging sequence. TDD in every JS course. IP code reviews exist and can carry gates. React is already on Vite and TS. TypeScript fits data contracts. 94–98% attendance. | About 558k words with no time box. 2020-era toolchain in Intermediate JS. No PRs in Phase 1. No component tests. No SQL, security review, or AI policy. No lesson teaches design patterns, domain modeling, or reviewing someone else's diff. Open-ended capstone (49% of Student A's hours). Internship undocumented. 309 Epicodus remnants. |
+| **Draft proposal** | Gates reuse existing reviews, so no new schedule. Verification-first order (hand tools, then power tools). Cuts move material instead of deleting it. Predictable structure suits autistic learners. | Compression may cost depth. The AI speedup is unproven. Two-stage funding is uncertain (HECC/VR). Instructor time is unestimated (about 48 h per instructor per year for defenses, before reworks). Company projects are net-new authoring. Tool churn. Verification and design judgment are harder to assess than syntax. |
 
 ---
 
@@ -166,6 +236,10 @@ The four AI phases follow course order, so no new schedule is needed. Each gate 
 | Company projects every phase | Practices inherited code and transfer | Heaviest authoring load; needs variants | Start with Phase 4 (A acquires B), add earlier phases later |
 | Merge the three team weeks | Removes duplication; fixes the Vite deploy bug | Sidebar and link churn | Keep old slugs working with redirects |
 | Document the internship | Completes the path; removes Epicodus text | Needs Fidgetech Studio input | Instructors draft from current practice |
+| Verification and diff-review thread | Trains the skill juniors need most when agents write code; reuses the PR lessons | Students review before they have the vocabulary; more instructor review time | Peer PRs first, planted defects later, one-page review checklist |
+| Design patterns and domain-modeling thread | Timeless; lets a junior judge agent output against a design | Abstract for beginners; pattern names could replace syntax as the thing to memorize | Teach through refactoring with tests; grade the tradeoff in Decision Records, not the name |
+| Project ladder, one new difficulty per rung | Ramps ambiguity gradually; each rung becomes a portfolio piece | Heavy authoring; students move through rungs at different speeds | Reuse Company A; hold-back rule per cohort; start authoring at rung 4 |
+| Describe the exit as a path, not a finish line | Gives students, funders and employers a concrete, credible picture | Could read as less than a finished engineer if the path is not shown | Always show core, Studio internship and advanced stage together |
 
 ---
 
@@ -194,7 +268,7 @@ The four AI phases follow course order, so no new schedule is needed. Each gate 
 
 Word cuts alone will not reach 1,400 hours. Word count tracks reading time, not project time. The capstone is only 6% of the words but took 49% of Student A's hours. Most hour savings have to come from the capstone time box, pacing checkpoints, and Core/Advanced tagging.
 
-Instructors set final hour budgets from time-per-lesson data. The draft's illustrative budget is Intro 197 h, Intermediate JS 225 h, React 540 h, Capstone 439 h.
+Instructors set final hour budgets from time-per-lesson data. The estimates above do not yet include the new reading-code, review, patterns and domain-modeling lessons, which still need sizing. The draft's illustrative budget is Intro 197 h, Intermediate JS 225 h, React 540 h, Capstone 439 h.
 
 ### Repo mechanics for Wave 3
 - Cut v1.4 as a frozen version with `npm run docusaurus docs:version v1_4`. Live `docs/` then becomes v1.5.
@@ -210,3 +284,6 @@ Instructors set final hour budgets from time-per-lesson data. The draft's illust
 4. Who tags lessons Core or Advanced, and how much instructor time that takes.
 5. Fidgetech Studio input for the internship page.
 6. Delivery model: self-paced or cohort.
+7. How we describe the exit profile to students, funders (HECC, Vocational Rehabilitation) and employers.
+8. Review and confirm the draft core list of patterns and domain-modeling techniques, and who authors those lessons.
+9. How verification is assessed: a rubric for reviewing a diff or an agent PR.
